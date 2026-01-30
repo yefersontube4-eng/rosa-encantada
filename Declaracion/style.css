@@ -1,0 +1,652 @@
+﻿:root {
+    --bg-dark: #0b0d17;
+    --heart-color: #ff4d6d;
+    --text-highlight: #ff85a1;
+    --font-romantic: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--bg-dark);
+    overflow: hidden;
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Fondos */
+.night {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    z-index: 0;
+}
+
+.stars-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--duration) infinite;
+}
+
+@keyframes twinkle {
+    0%,100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Pétalos */
+.sakura-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.petal {
+    position: absolute;
+    background-color: #ffb7c5;
+    border-radius: 150% 0 150% 0;
+    opacity: 0.6;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Stitch */
+.flowers-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    width: 100%;
+    padding-top: 30px;
+    z-index: 10;
+}
+
+.stitch-img {
+    width: 350px;
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.4));
+}
+
+.stitch-ornament {
+    margin-bottom: 20px;
+    animation: floatStitch 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatStitch {
+    from {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    to {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+/* Corazón */
+.zoom-effect {
+    transform: scale(30) !important;
+    opacity: 0;
+    transition: transform 1.2s ease-in, opacity 1s ease-in;
+    pointer-events: none;
+}
+
+.container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+}
+
+.heart-wrapper {
+    cursor: pointer;
+    animation: heartbeat 1.4s infinite ease-in-out;
+}
+
+.heart-img-large {
+    width: 220px;
+    filter: drop-shadow(0 0 30px var(--heart-color));
+}
+
+@keyframes heartbeat {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* Explosión */
+#transition-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.burst-heart {
+    position: absolute;
+    background-color: var(--heart-color);
+    width: 15px;
+    height: 15px;
+    transform: rotate(-45deg);
+}
+
+    .burst-heart::before, .burst-heart::after {
+        content: "";
+        background-color: inherit;
+        border-radius: 50%;
+        width: 15px;
+        height: 15px;
+        position: absolute;
+    }
+
+    .burst-heart::before {
+        top: -8px;
+        left: 0;
+    }
+
+    .burst-heart::after {
+        left: 8px;
+        top: 0;
+    }
+
+/* ROSA ENCANTADA */
+#garden-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#castle {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#table {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(#a3727e, #af7279, #a16674);
+    border-radius: 100%;
+    border-bottom: 80px solid #623c53;
+    transform: scaleY(0.225);
+    bottom: 100px;
+    left: calc(50% - 200px);
+}
+
+.shade-wrap {
+    position: absolute;
+    width: 200px;
+    height: 400px;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Bajamos la cúpula principal */
+#shade-main {
+    position: absolute;
+    left: 20px;
+    top: 110px;
+    width: 160px;
+    height: 300px;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+    border-right: 1px solid rgba(255, 255, 255, 0.6);
+    border-top-left-radius: 50% 30%;
+    border-top-right-radius: 50% 30%;
+    transform: perspective(200px) rotateX(8deg) scale(1.075, 1);
+}
+
+    #shade-main::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient( 135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 40%, transparent 100% );
+        border-top-left-radius: inherit;
+        border-top-right-radius: inherit;
+        pointer-events: none;
+    }
+
+#bottom-shade {
+    position: absolute;
+    bottom: -15px;
+    width: 100%;
+    height: 40px;
+    transform: scaleY(0.5);
+    border-radius: 100%;
+    background: radial-gradient(#d287a5, #da9db6, #985e74);
+    box-shadow: 0 -10px 20px rgba(255, 77, 109, 0.4);
+}
+
+#shade-handle-big {
+    position: absolute;
+    left: 55px;
+    top: -14px;
+    width: 50px;
+    height: 30px;
+    border-radius: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+#shade-handle-small {
+    position: absolute;
+    left: 70px;
+    top: -33px;
+    width: 20px;
+    height: 20px;
+    border-radius: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Rosa Principal */
+#flower-wrap {
+    position: relative;
+    top: 10px;
+    display: flex;
+    justify-content: center;
+    animation: breathe 5s ease-in-out infinite;
+}
+
+#stem {
+    position: absolute;
+    left: 82px;
+    top: 187px;
+    width: 100px;
+    height: 150px;
+    border: solid 4px #7a9143;
+    border-color: transparent transparent transparent #7a9143;
+    border-radius: 50%/120px 100px 0 0;
+    transform: rotate(-3deg);
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+}
+
+#petal1 {
+    position: absolute;
+    left: 97px;
+    top: 188px;
+    width: 25px;
+    height: 25px;
+    background-color: #ff1f4b;
+    border-radius: 50% 10% 40% 40%;
+    transform: rotate(32deg) scale(1.6);
+}
+
+    #petal1:after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        animation: glow 4s ease-in-out infinite;
+    }
+
+#leaf1 {
+    position: absolute;
+    left: 75px;
+    top: 225px;
+    width: 13px;
+    height: 20px;
+    background-color: #a1b965;
+    border-radius: 50% 10% 50% 10%;
+}
+
+#leaf2 {
+    position: absolute;
+    left: 82px;
+    top: 265px;
+    width: 12px;
+    height: 16px;
+    background-color: #a1b965;
+    border-radius: 50% 10% 50% 10%;
+    transform: rotate(-97deg);
+}
+
+/* Animaciones */
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+        filter: brightness(1.2);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 30px 5px #ff4d6d;
+        opacity: 0.7;
+    }
+
+    50% {
+        box-shadow: 0 0 50px 15px #ff85a1;
+        opacity: 1;
+    }
+}
+
+.hover-animation {
+    animation: hover 1.75s ease-in-out infinite;
+}
+
+@keyframes hover {
+    0%, 100% {
+        transform: translate(-50%, -48%);
+    }
+
+    50% {
+        transform: translate(-50%, -52%);
+    }
+}
+
+.dustDef {
+    position: absolute;
+    background-color: white;
+    border-radius: 100%;
+    box-shadow: 0 0 3px 1px white;
+    opacity: 0;
+    z-index: 30;
+}
+
+.particle {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+    z-index: 30;
+    opacity: 0.6;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Tarjeta final y Textos */
+#final-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(0);
+    width: 85%;
+    max-width: 350px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 25px;
+    color: white;
+    z-index: 1000;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: 0.6s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+
+    #final-card.show-card {
+        transform: translate(-50%,-50%) scale(1);
+    }
+
+.close-btn {
+    margin-top: 15px;
+    background: var(--heart-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.garden-msg {
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-family: var(--font-romantic);
+    font-size: 2rem;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    opacity: 0;
+    transition: 1s;
+}
+
+/* Tarjeta final */
+#final-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(0);
+    width: 85%;
+    max-width: 350px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 25px;
+    color: white;
+    z-index: 1000;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: 0.6s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+
+    #final-card.show-card {
+        transform: translate(-50%,-50%) scale(1);
+    }
+
+.close-btn {
+    margin-top: 15px;
+    background: var(--heart-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Textos */
+.instruction {
+    color: white;
+    font-family: var(--font-romantic);
+    font-size: 2rem;
+    margin-top: 30px;
+}
+
+.valentine-text {
+    color: var(--text-highlight);
+    font-family: var(--font-romantic);
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.message-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    width: 85%;
+    max-width: 380px;
+    color: white;
+}
+
+.neon-text {
+    font-family: var(--font-romantic);
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px #fff, 0 0 20px var(--heart-color);
+}
+
+.hidden-msg {
+    color: var(--text-highlight);
+    font-family: var(--font-romantic);
+    font-size: 1.2rem;
+    margin-top: 15px;
+    opacity: 0;
+}
+
+.show-msg {
+    opacity: 1;
+    transition: 1s;
+}
+
+.garden-msg {
+    color: white;
+    font-family: var(--font-romantic);
+    font-size: 1.8rem;
+    margin-top: 20px;
+    opacity: 0;
+    transition: 1s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    opacity: 0;
+    transition: 1s;
+}
+
+#flower-wrap {
+    animation: rosePulse 4s ease-in-out infinite;
+}
+
+@keyframes rosePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+/* Posicionamiento del mensaje final */
+#final-question {
+    position: absolute;
+    top: 10%;
+    text-align: center;
+    width: 100%;
+    z-index: 100;
+    display: none;
+}
+
+.me-encantas {
+    font-family: var(--font-romantic);
+    color: white;
+    font-size: 3rem;
+    text-shadow: 0 0 15px var(--heart-color);
+    margin-bottom: 15px;
+}
+
+#btn-aceptar {
+    background-color: var(--heart-color);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+    transition: transform 0.3s;
+}
+
+    #btn-aceptar:hover {
+        transform: scale(1.1);
+    }
+
+/* Corazones de la cortina final */
+.curtain-heart {
+    position: fixed;
+    top: -15vh;
+    color: var(--heart-color);
+    z-index: 3000;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.5));
+    animation: fall-down linear forwards;
+}
+
+@keyframes fall-down {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}

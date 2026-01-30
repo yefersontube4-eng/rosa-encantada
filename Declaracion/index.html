@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alguien Especial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="night" id="night"></div>
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="sakura-container" id="sakuraContainer"></div>
+    <div id="transition-container"></div>
+
+    <div id="garden-scene" class="hidden">
+        <div id="final-question" style="display: none; opacity: 0; transition: opacity 1s;">
+            <h1 class="me-encantas">Me encantas</h1>
+            <button id="btn-aceptar" onclick="heartCurtain()">¿Aceptas?</button>
+        </div>
+        <div id="castle">
+            <div id="table"></div>
+            <div class="shade-wrap" id="sub">
+                <div id="shade-main-reflections"></div>
+                <div id="shade-main">
+                    <div id="shade-handle-big"></div>
+                    <div id="shade-handle-small"></div>
+                    <div id="bottom-shade"></div>
+                </div>
+            </div>
+            <div class="shade-wrap hover-animation" id="main">
+                <div id="flower-wrap">
+                    <div id="stem"></div>
+                    <div id="petal1"></div>
+                    <div id="petal2"></div>
+                    <div id="petal3"></div>
+                    <div id="petal4"></div>
+                    <div id="petal5"></div>
+                    <div id="leaf1"></div>
+                    <div id="leaf2"></div>
+                </div>
+            </div>
+        </div>
+        <p class="garden-msg">Toca la rosa para ti...</p>
+        <div id="final-card" class="hidden">
+            <div class="card-content">
+                <h2>Para mi persona favorita</h2>
+                <p id="final-phrase" class="neon-text"></p>
+                <button onclick="closeCard()" class="close-btn">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <div class="heart-container" id="heartContainer">
+            <div class="heart-wrapper">
+                <img src="corazon.png" class="heart-img-large" alt="Corazón">
+            </div>
+            <p class="instruction">Toca para abrir</p>
+        </div>
+
+        <div class="flowers-container hidden" id="flowersContainer">
+            <div class="stitch-ornament">
+                <img src="stich.png" class="stitch-img" alt="Stitch">
+            </div>
+            <p class="valentine-text">¡Eres Especial!</p>
+
+            <div class="message-card" id="messageCard">
+                <div class="card-content">
+                    <p id="typewriter-text" class="neon-text"></p>
+                </div>
+                <p id="tap-anywhere" class="hidden-msg">Toca la pantalla para continuar</p>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
